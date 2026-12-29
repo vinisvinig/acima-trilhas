@@ -73,7 +73,7 @@ h2{font-size:clamp(38px,5.4vw,80px)}
 .palco>*{position:absolute}
 .palco canvas{inset:0;width:100%;height:100%;pointer-events:none}
 .ceunoite{inset:0;background:linear-gradient(#0d0c2b,#1f1b52 45%,#5b4a92 78%,#a98cc0);opacity:0}
-.cretardo{inset:0;background:linear-gradient(#6f66b4,#a7a0d2 38%,#dcd3e6 62%,#f7dfcf 72%);opacity:0}
+.cretardo{inset:0;background:linear-gradient(#352e72,#4d4490 34%,#7a6cb4 52%,#c9a9cb 66%,#f3cdbb 76%);opacity:0}
 .longinhas{inset:0;pointer-events:none}
 .longinhas img{position:absolute;max-width:none;width:var(--w);top:var(--y);left:0;opacity:.92;animation:deriva var(--d) linear infinite;animation-delay:var(--a)}
 @keyframes deriva{from{transform:translateX(calc(-1*var(--w)))}to{transform:translateX(100vw)}}
@@ -101,8 +101,11 @@ h2{font-size:clamp(38px,5.4vw,80px)}
 .t2{top:clamp(110px,18vh,200px);max-width:min(620px,88vw);color:#fff;visibility:hidden}
 .t2 h2{font-size:clamp(44px,min(7vw,13vh),112px);font-weight:800;line-height:.92;letter-spacing:-.045em}
 .t2 p{margin:22px 0 26px;max-width:24em;font-size:clamp(17px,1.4vw,21px);line-height:1.45}
-.lanterna{display:inline-flex;gap:12px;align-items:center;height:54px;padding:0 22px 0 8px;border-radius:99px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);font-weight:600;transition:background .2s,scale .2s var(--mola)}
-.lanterna:hover{background:rgba(255,255,255,.28)}.lanterna:active{scale:.95}
+.t1::before,.t2::before{content:"";position:absolute;z-index:-1;inset:-30px -60px -26px calc(-1*var(--lado) - 40px);pointer-events:none}
+.t1::before{background:rgba(226,239,248,.86);top:52%;bottom:104px;filter:blur(16px)}
+.t2::before{background:rgba(30,25,82,.5);filter:blur(34px)}
+.lanterna{display:inline-flex;gap:12px;align-items:center;height:54px;padding:0 22px 0 8px;border-radius:99px;background:rgba(23,21,58,.82);border:1px solid rgba(255,255,255,.55);font-weight:600;transition:background .2s,scale .2s var(--mola)}
+.lanterna:hover{background:#17153a}.lanterna:active{scale:.95}
 .lanterna i{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;transition:background .3s,box-shadow .3s}
 .lanterna i::after{content:"";width:12px;height:12px;border-radius:50%;background:#fff}
 .lanterna[aria-pressed=true] i{background:var(--amarelo);box-shadow:0 0 26px var(--amarelo)}
@@ -287,6 +290,7 @@ dialog::backdrop{background:rgba(24,22,48,.55);animation:some .3s}
   .fatos div{padding:11px 12px;font-size:14px}.fatos b{font-size:19px}
 }
 @media(min-width:821px) and (max-aspect-ratio:1/1){.acampa{left:calc(67vw - 97.7vh);translate:0}}
+@media(max-width:820px) and (max-height:700px){.acampa{bottom:-10svh}.monte{bottom:-2svh}}
 @media(max-height:620px) and (min-width:821px){.t1 p,.t2 p{margin:14px 0 18px}.t1,.t2{top:92px}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
@@ -497,17 +501,17 @@ const cor=(a,b,t)=>a.map((v,i)=>mix(v,b[i],t));
 function cena(){
   p=lim(-sub.getBoundingClientRect().top/(sub.offsetHeight-innerHeight));
   const sobe=deg(.02,.29,p),desce=deg(.31,.52,p),fim=deg(.85,.985,p),R=Math.max(sobe-desce,fim),emCima=p>.3;
-  noite=deg(.5,.7,p);
+  noite=deg(.46,.64,p);
   A.R=B.R=R;A.dy=emCima?.06:0;B.dy=emCima&&!fim?.2*desce:emCima?.2*(1-fim):0;
   $('#veu').style.opacity=emCima&&fim?deg(.6,1,fim):deg(.86,1,R);
   monte.style.visibility=$('#longinhas').style.visibility=emCima?'hidden':'visible';
   longe.style.visibility=perto.style.visibility=emCima?'visible':'hidden';
   $('.cretardo').style.opacity=emCima?1:0;$('.ceunoite').style.opacity=emCima?noite:0;
   monte.style.transform=`scale(${1+sobe*.35}) translateY(${sobe*7}%)`;
-  t1.style.opacity=1-deg(.05,.17,p);t1.style.transform=`translateY(${-sobe*70}px)`;t1.style.visibility=p<.17?'visible':'hidden';
-  const v2=deg(.42,.52,p)*(1-deg(.84,.91,p));t2.style.opacity=v2;t2.style.transform=`translateY(${(1-deg(.42,.54,p))*50}px)`;t2.style.visibility=v2>.01?'visible':'hidden';
+  t1.style.opacity=1-deg(.06,.115,p);t1.style.transform=`translateY(${-sobe*70}px)`;t1.style.visibility=p<.115?'visible':'hidden';
+  const v2=deg(.45,.49,p)*(1-deg(.85,.89,p));t2.style.opacity=v2;t2.style.transform=`translateY(${(1-deg(.42,.54,p))*50}px)`;t2.style.visibility=v2>.01?'visible':'hidden';
   palco.style.setProperty('--br',mix(1,.36,noite));palco.style.setProperty('--sa',mix(1,.75,noite));
-  alvoLuz=noite>.45?luz:0;
+  alvoLuz=noite>.6?luz:0;
   const dia=[1,1,1],somD=[.70,.79,.89],tarde=[1,.94,.95],somT=[.60,.55,.76],nt=[.60,.60,.86],somN=[.20,.18,.42],pg=[.985,.99,1],somP=[.86,.90,.95];
   let l=emCima?cor(tarde,nt,noite):dia,s=emCima?cor(somT,somN,noite):somD;if(fim){l=cor(l,pg,fim);s=cor(s,somP,fim)}else if(!emCima)s=cor(s,somP,sobe);else s=cor(somP,s,desce);
   A.luz=B.luz=l;A.som=B.som=s;
